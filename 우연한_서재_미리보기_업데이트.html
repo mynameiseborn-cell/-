@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우연한 서재 - 상세페이지 미리보기</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;700&family=Pretendard:wght@300;400;600&display=swap');
+
+        :root {
+            --bg-color: #161a19; 
+            --text-main: #f5f5f5;
+            --text-sub: #b0b0b0;
+            --accent: #e5c158; 
+            --point-bg: #1d2422;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Pretendard', sans-serif;
+            display: flex;
+            justify-content: center;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--bg-color);
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            min-height: 100vh;
+        }
+
+        .section {
+            padding: 60px 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .serif {
+            font-family: 'Noto Serif KR', serif;
+        }
+
+        /* 1. Cover */
+        .cover {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(22, 26, 25, 0.5), rgba(22, 26, 25, 0.95)), url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80') center/cover;
+            padding: 24px;
+        }
+
+        .cover .small-text {
+            color: var(--accent);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+        }
+
+        .cover h1 {
+            font-size: 2.8rem;
+            font-weight: 400;
+            margin: 0 0 20px 0;
+            letter-spacing: 2px;
+        }
+
+        .cover .subtitle {
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.9);
+            line-height: 1.6;
+            background: rgba(0,0,0,0.4);
+            padding: 10px 20px;
+            border-radius: 30px;
+        }
+
+        /* 2. Empathy */
+        .empathy {
+            text-align: center;
+            padding: 70px 24px;
+        }
+        
+        .empathy p {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            margin-bottom: 30px;
+            color: rgba(255,255,255,0.95);
+        }
+
+        .empathy .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .empathy-box {
+            background: rgba(255,255,255,0.03);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            line-height: 1.6;
+        }
+
+        /* 3. Professional Curation */
+        .curation {
+            background-color: var(--point-bg);
+            text-align: center;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: var(--accent);
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .section-sub {
+            text-align: center;
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+
+        .movie-still {
+            width: 100%;
+            height: 200px;
+            background: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80') center/cover;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+            padding: 20px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            text-align: left;
+        }
+
+        .menu-icon {
+            font-size: 2rem;
+            margin-right: 20px;
+        }
+
+        .menu-text h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .menu-text p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            line-height: 1.5;
+        }
+
+        .curation-desc {
+            margin-top: 30px;
+            text-align: center;
+            line-height: 1.8;
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+        }
+
+        /* 4. Timeline */
+        .timeline-container {
+            position: relative;
+            padding-left: 24px;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 5px;
+            bottom: 5px;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 35px;
+            text-align: left;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 6px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .timeline-item h4 {
+            margin: 0 0 8px 0;
+            font-size: 1.1rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .timeline-item p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.85);
+            line-height: 1.6;
+        }
+
+        /* 5. Host */
+        .host-section {
+            background-color: var(--bg-color);
+        }
+        
+        .host-quote {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .host-desc {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            line-height: 1.7;
+            background: rgba(255,255,255,0.03);
+            padding: 24px;
+            border-radius: 12px;
+        }
+
+        /* Logistics & Munto Text Area */
+        .logistics {
+            padding: 40px 24px;
+            background: #000;
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            line-height: 1.8;
+        }
+
+        .munto-label {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            margin-bottom: 30px;
+        }
+
+        .curation-note {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .curation-note h3 {
+            margin: 0 0 20px 0;
+            color: #fff;
+            font-size: 1.1rem;
+        }
+
+        .curation-note p {
+            margin: 0 0 16px 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .curation-note p:last-child {
+            margin-bottom: 0;
+        }
+
+        .question-box {
+            margin-top: 24px;
+            padding: 20px;
+            border-left: 3px solid var(--accent);
+            background: rgba(229, 193, 88, 0.05);
+            text-align: left;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        <!-- 1. Cover -->
+        <div class="cover">
+            <div class="small-text">조금은 느슨해져도 괜찮은 곳</div>
+            <h1 class="serif">우연한 서재</h1>
+            <div class="subtitle">이번 주: 이터널 선샤인</div>
+        </div>
+
+        <!-- 2. Empathy -->
+        <div class="section empathy">
+            <p class="serif">
+                주말 저녁, 사람들과 헤어지고 돌아가는 길.<br>
+                분명 많이 웃었는데도 왠지 모르게<br>
+                마음이 허전했던 적 없으신가요?
+            </p>
+            <p class="serif">
+                무리해서 텐션을 높이지 않아도 되는 곳,<br>
+                <span class="highlight">억지로 웃지 않아도 편안한 시간</span>을 준비했습니다.
+            </p>
+
+            <!-- Not To-Do List 추가 -->
+            <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 12px; margin-bottom: 30px; text-align: left; font-size: 0.95rem; line-height: 1.6;">
+                <strong style="color: var(--accent);">[우연한 서재에서는 절대 하지 않는 3가지]</strong><br><br>
+                🚫 직업, 나이를 묻는 뻔한 호구조사<br>
+                🚫 분위기를 띄우기 위한 억지 건배사와 스몰토크<br>
+                🚫 침묵을 견디지 못하고 내뱉는 의미 없는 농담
+            </div>
+            <div class="empathy-box">
+                가벼운 호구조사나 어색한 정적을 깨려는 농담 대신,<br>
+                영화와 음악에 기대어 차분히 쉬다 가세요.
+            </div>
+        </div>
+
+        <!-- 3. Professional Curation (Middle Ground) -->
+        <div class="section curation">
+            <h2 class="section-title serif">영화과 출신 마스터의<br>세심한 큐레이션</h2>
+            <p class="section-sub">단순히 분위기만 내는 곳이 아닙니다.</p>
+
+            <div class="menu-item">
+                <div class="menu-icon">🎬</div>
+                <div class="menu-text">
+                    <h3>감정을 건드리는 3분의 씬</h3>
+                    <p>영화 전체를 보며 피곤하게 분석하지 않습니다. 인물의 감정이 가장 폭발하는 3분의 장면만 발췌해 당신의 마음을 조용히 두드립니다.</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-icon">🎵</div>
+                <div class="menu-text">
+                    <h3>여운을 안아주는 플레이리스트</h3>
+                    <p>영상이 끝난 직후의 어색한 적막을 놔두지 않습니다. 영화의 무드와 완벽하게 이어지는 음악으로 공간을 따뜻하게 채웁니다.</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="menu-icon">📖</div>
+                <div class="menu-text">
+                    <h3>집으로 가져갈 위로 한 문단</h3>
+                    <p>오늘의 여운을 다이어리에 간직할 수 있도록. 마스터가 직접 고른 에세이나 소설의 한 문단을 예쁘게 인쇄하여 쥐여 드립니다.</p>
+                </div>
+            </div>
+
+            <div class="curation-desc">
+                <어바웃 타임>을 보며 '후회 없는 하루'의 의미를 찾고,<br>
+                <파이트 클럽>을 보며 '우리를 옭아매는 것들'에 대해 묻습니다.<br>
+                <strong>편안하게 기대어 앉아, 내 마음이 열리는 순간을 즐겨보세요.</strong>
+            </div>
+        </div>
+
+        <!-- MUNTO TEXT AREA: Curation Details -->
+        <div class="logistics" style="padding-bottom: 20px;">
+            <div class="munto-label">👇 문토 어플 텍스트 입력 영역</div>
+            
+            <div class="curation-note">
+                <h3>이번 주 큐레이션 노트</h3>
+                <p>
+                    <strong style="color: var(--accent);">[영화] 이터널 선샤인</strong><br>
+                    조엘이 "이 기억만은 남겨달라"며 절규하는 3분의 장면. 사랑의 끝자락을 마주한 묵직한 감정을 함께 들여다봅니다.
+                </p>
+                <p>
+                    <strong style="color: var(--accent);">[음악] Chet Baker - I Fall In Love Too Easily</strong><br>
+                    영상이 끝난 직후, 우울하지만 포근한 트럼펫 선율이 빈 공간을 감싸 안습니다.
+                </p>
+                <p>
+                    <strong style="color: var(--accent);">[활자] 밀란 쿤데라의 문장 (개별 인쇄물 배부)</strong><br>
+                    '상실과 기억'에 관한 짧고 다정한 통찰. 집에 돌아가는 길에 조용히 열어보세요.
+                </p>
+                
+                <div class="question-box">
+                    <strong style="color: var(--accent); font-size: 0.9rem;">마스터의 질문</strong><br>
+                    <span class="serif" style="font-size: 1.05rem; line-height: 1.6; color:#fff;">"당신의 머릿속에서 도려내고 싶은 단 하나의 기억은 무엇인가요?"</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Timeline -->
+        <div class="section">
+            <h2 class="section-title serif">오시면, 이렇게 진행돼요</h2>
+            <p class="section-sub">처음 오셔도 뻘쭘하지 않게 안내해 드립니다</p>
+
+            <div class="timeline-container">
+                <div class="timeline-item">
+                    <h4>Step 1. 오시는 길 (플레이리스트)</h4>
+                    <p>모임 당일, 아지트로 걸어오는 발걸음이 어색하지 않게 카톡방으로 '웰컴 플레이리스트'를 미리 보내드려요.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Step 2. 도착과 숨 고르기</h4>
+                    <p>뻘쭘하게 인사할 필요 없이, 시원한 하이볼(또는 티) 한 잔과 질문 카드를 받으며 조용히 공간에 적응합니다.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Step 3. 영화와 음악 감상</h4>
+                    <p>메인 조명이 꺼지고 은은한 스탠드 불빛 아래서, 마스터가 세팅한 짧은 영상과 음악에 온전히 빠져듭니다.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Step 4. 다정한 속마음 대화</h4>
+                    <p>영상의 여운을 안고, 질문 카드에 적힌 주제로 무겁지 않게, 하지만 깊게 대화를 나눕니다. 듣기만 하셔도 좋아요.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Host -->
+        <div class="section host-section">
+            <div class="host-quote serif">
+                "가벼운 농담보다는, 서로의 깊은 생각을 나눌 때<br>더 큰 에너지를 얻는 사람입니다."
+            </div>
+            <div class="host-desc">
+                1호점을 운영하며 정말 좋은 분들을 많이 만났습니다. 하지만 사람이 많다 보니, 가벼운 근황 토크에서 대화가 멈추는 게 늘 아쉬웠어요.<br><br>
+                저는 억지로 텐션을 높이는 대화보다는, 조용조용 서로의 가치관을 나누는 깊은 대화를 훨씬 좋아합니다. 그래서 저와 비슷한 결을 가진 분들과 밀도 높은 시간을 보내고 싶어 이 두 번째 공간을 열었습니다.
+            </div>
+        </div>
+
+        <!-- 6. Logistics -->
+        <div class="logistics">
+            <strong style="color:#fff; font-size:1rem;">■ 모임 안내</strong><br><br>
+            - <strong>일정:</strong> 매주 일요일 오후 3시<br>
+            - <strong>진행:</strong> 깊은 대화 (2.5시간) + 뒷풀이 스몰토크 (희망자만)<br>
+            - <strong>장소:</strong> 구로역 인근 아지트 (예약자 개별 안내)<br>
+            - <strong>참가비:</strong> 35,000원<br><br>
+            * 타인의 이야기에 다정하게 귀 기울여 주실 수 있는 분들만 정중히 모십니다.<br><br>
+
+            <!-- 리뷰 유도 해킹 문구 추가 -->
+            <div style="margin-top: 30px; padding: 20px; border: 1px dashed rgba(229, 193, 88, 0.5); border-radius: 12px; text-align: left;">
+                <strong style="color: var(--accent); font-size: 1rem;">💌 마스터의 특별한 선물 (Review Event)</strong><br><br>
+                오늘 나눈 대화 중 가장 마음에 와닿았던 문장 하나를 문토 후기에 짧은 일기처럼 남겨주세요.<br>
+                후기를 남겨주신 분들께는 집으로 돌아가는 길에 온기를 더해줄 <strong>'위로의 드립백 커피'</strong>를 손에 쥐여 드립니다.
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

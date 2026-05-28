@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>우연한 서재 — 상세페이지 v5 (수정본)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #080808;
+  font-family: 'Noto Serif KR', serif;
+  color: #e8e0d4;
+}
+
+/* ── 전체 레이아웃 ── */
+.phone-frame {
+  max-width: 430px;
+  margin: 40px auto;
+  background: #0e0e0e;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.06);
+}
+
+/* ── 섹션 공통 ── */
+.section {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+/* ── 필름 그레인 텍스처 ── */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━
+   SLIDE 1 — HOOK + CONCEPT
+━━━━━━━━━━━━━━━━━━━━━━━━ */
+.slide-hook {
+  min-height: 720px;
+  background: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+}
+
+.hook-image {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+  filter: brightness(0.65) contrast(1.1) sepia(0.15);
+}
+
+.hook-image-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 160px;
+  background: linear-gradient(to bottom, transparent, #0a0a0a);
+  z-index: 1;
+}
+
+.hook-image-wrap {
+  position: relative;
+}
+
+.hook-text-block {
+  padding: 36px 32px 0;
+}
+
+.hook-quote {
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.9;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+  margin-bottom: 40px;
+}
+
+.hook-quote em {
+  font-style: normal;
+  color: rgba(255,255,255,0.5);
+}
+
+.divider-line {
+  width: 28px;
+  height: 1px;
+  background: rgba(255,255,255,0.2);
+  margin: 0 0 32px;
+}
+
+.concept-label {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: rgba(212, 180, 120, 0.6);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+/* ── 핵심 수정: 미션 문장 ── */
+.mission-text {
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 2.0;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 8px;
+}
+
+.mission-text strong {
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.mission-brand {
+  font-size: 15px;
+  font-weight: 400;
+  color: rgba(212, 180, 120, 0.85);
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+}
+
+/* ── 타겟 불릿 (수정본) ── */
+.target-list {
+  list-style: none;
+  padding: 0 0 48px;
+}
+
+.target-list li {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.6);
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.target-list li::before {
+  content: '○';
+  font-size: 10px;
+  color: rgba(212,180,120,0.5);
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.target-list li:last-child {
+  border-bottom: none;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━
+   SLIDE 2 — 이런 모임입니다
+━━━━━━━━━━━━━━━━━━━━━━━━ */
+.slide-what {
+  background: #111;
+  padding: 52px 32px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.section-eyebrow {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: rgba(212,180,120,0.5);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.what-title {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: #fff;
+  margin-bottom: 28px;
+}
+
+.what-body {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 2.2;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 20px;
+}
+
+/* 수직 대화 차별점 박스 */
+.diff-box {
+  border-left: 2px solid rgba(212,180,120,0.6);
+  padding: 20px 20px;
+  margin: 32px 0;
+  background: rgba(212,180,120,0.04);
+  border-radius: 0 8px 8px 0;
+}
+
+.diff-box p {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 2.0;
+  color: rgba(255,255,255,0.8);
+}
+
+.diff-box strong {
+  color: rgba(212,180,120,0.9);
+  font-weight: 400;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━
+   SLIDE 3 — 영화 큐레이팅
+━━━━━━━━━━━━━━━━━━━━━━━━ */
+.slide-movies {
+  background: #0a0a0a;
+  padding: 52px 0;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.movies-header {
+  padding: 0 32px;
+  margin-bottom: 36px;
+}
+
+.movies-title {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: #fff;
+}
+
+.movies-sub {
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.45);
+  margin-top: 8px;
+  line-height: 1.8;
+}
+
+/* 영화 카드 스크롤 */
+.movie-scroll {
+  display: flex;
+  gap: 12px;
+  padding: 0 32px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 4px;
+}
+
+.movie-scroll::-webkit-scrollbar { display: none; }
+
+.movie-card {
+  flex-shrink: 0;
+  width: 200px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #1a1a1a;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+.movie-card img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  filter: brightness(0.8) contrast(1.05);
+  display: block;
+}
+
+.movie-card-body {
+  padding: 14px 14px 16px;
+}
+
+.movie-title-tag {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: rgba(212,180,120,0.6);
+  margin-bottom: 6px;
+}
+
+.movie-question {
+  font-size: 12.5px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.75);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━
+   SLIDE 4 — 모임 흐름 (수정)
+━━━━━━━━━━━━━━━━━━━━━━━━ */
+.slide-flow {
+  background: #111;
+  padding: 52px 32px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.flow-title {
+  font-size: 17px;
+  font-weight: 400;
+  color: #fff;
+  margin-bottom: 36px;
+  line-height: 1.8;
+}
+
+.flow-step {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.flow-step::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 28px;
+  bottom: -32px;
+  width: 1px;
+  background: rgba(255,255,255,0.1);
+}
+
+.flow-step:last-child::before { display: none; }
+
+.flow-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(212,180,120,0.5);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 11px;
+  color: rgba(212,180,120,0.7);
+  margin-top: 2px;
+}
+
+.flow-content {}
+
+.flow-label {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: rgba(212,180,120,0.7);
+  margin-bottom: 6px;
+}
+
+.flow-desc {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.9;
+  color: rgba(255,255,255,0.7);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━
+   SLIDE 5 — HOST
+━━━━━━━━━━━━━━━━━━━━━━━━ */
+.slide-host {
+  background: #0d0d0d;
+  padding: 52px 32px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.host-body {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 2.3;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 20px;
+}
+
+.host-accent {
+  color: rgba(212,180,120,0.9);
+  font-weight: 400;
+}
+
+.host-img {
+  width: 140px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━
+   SLIDE 6 — LOGISTICS (수정: 수수료 반영)
+━━━━━━━━━━━━━━━━━━━━━━━━ */
+.slide-logistics {
+  background: #111;
+  padding: 52px 32px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.logistics-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+.logistics-table tr {
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.logistics-table tr:last-child {
+  border-bottom: none;
+}
+
+.logistics-table td {
+  padding: 14px 0;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.7;
+  vertical-align: top;
+}
+
+.logistics-table td:first-child {
+  color: rgba(212,180,120,0.7);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  width: 72px;
+  padding-right: 16px;
+  padding-top: 16px;
+}
+
+.logistics-table td:last-child {
+  color: rgba(255,255,255,0.75);
+}
+
+.logistics-note {
+  margin-top: 24px;
+  padding: 16px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.9;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━
+   SLIDE 7 — CLOSE
+━━━━━━━━━━━━━━━━━━━━━━━━ */
+.slide-close {
+  background: #080808;
+  padding: 64px 32px 72px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  text-align: center;
+}
+
+.close-quote {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 2.2;
+  color: rgba(255,255,255,0.85);
+  font-style: italic;
+  margin-bottom: 40px;
+}
+
+.close-cta {
+  font-size: 15px;
+  font-weight: 400;
+  color: rgba(212,180,120,0.85);
+  letter-spacing: 1px;
+}
+
+/* ── 수정 배지 (개발용) ── */
+.edit-badge {
+  display: inline-block;
+  background: rgba(212,80,80,0.15);
+  border: 1px solid rgba(212,80,80,0.3);
+  color: rgba(212,80,80,0.8);
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+.ok-badge {
+  display: inline-block;
+  background: rgba(80,180,100,0.1);
+  border: 1px solid rgba(80,180,100,0.25);
+  color: rgba(80,180,100,0.7);
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+
+  <div id="part-1" class="page-part">
+  <!-- ════════════════════════════
+       SLIDE 1 — HOOK + CONCEPT
+  ════════════════════════════ -->
+  <div class="slide-hook grain">
+
+    <!-- 배경 이미지: 키노트에서 가져온 커버 -->
+    <div class="hook-image-wrap">
+      <img class="hook-image" src="images/slide_cover.jpg" alt="우연한 서재">
+      <div class="hook-image-overlay"></div>
+    </div>
+
+    <div class="hook-text-block content">
+
+      <!-- HOOK: 유지 (괜찮음) -->
+      <p class="hook-quote">
+        열심히 걷고 있다가도<br>
+        문득 내가 지금 어디쯤 있는지<br>
+        확인하고 싶은 순간이 있다.
+      </p>
+
+      <div class="divider-line"></div>
+
+      <!-- CONCEPT: 수정 ✅ -->
+      <p class="concept-label">이곳은</p>
+
+      <p class="mission-text">
+        말하다 보면,<br>
+        <strong>방금 한 말 속에 내가 있다는 걸</strong><br>
+        알게 되는 자리.
+      </p>
+      <p class="mission-brand">— 우연한 서재</p>
+
+      <!-- TARGET: 수정 ✅ -->
+      <ul class="target-list">
+        <li>뭔가 말하고 싶은데, 뭘 말하고 싶은지 모르는 분</li>
+        <li>가까운 사람에겐 꺼내기 애매한 이야기가 있는 분</li>
+        <li>모임을 다녀와도 여전히 허전했던 분</li>
+        <li>내 말을 끝까지 들어줄 사람이 그리운 분</li>
+      </ul>
+
+    </div>
+  </div>
+
+  </div><!-- /part-1 -->
+
+  <div id="part-2" class="page-part">
+  <!-- ════════════════════════════
+       SLIDE 2 — 이런 모임입니다
+  ════════════════════════════ -->
+  <div class="slide-what">
+    <div class="section-eyebrow">어떤 모임인가요</div>
+
+    <p class="what-title">
+      특별히 읽어올 책도,<br>봐야 할 영화도 없습니다.
+    </p>
+
+    <p class="what-body">
+      요즘 마음에 걸리는 것, 그것만 가져오면 됩니다.<br><br>
+      매주 호스트가 영화 한 장면과 질문을 골라옵니다.<br>
+      그 장면을 함께 보고, 질문을 꺼냅니다.
+    </p>
+
+    <!-- 수직 대화 차별점 (신규 추가) ✅ -->
+    <div class="diff-box">
+      <p>
+        누군가 말을 꺼내면 — 다음 사람으로 넘어가지 않습니다.<br>
+        <strong>방금 한 말 뒤에 뭐가 있는지,</strong><br>
+        호스트가 한 발 더 들어옵니다.
+      </p>
+    </div>
+
+    <p class="what-body">
+      소수가 모여, 조용하고 깊게.
+    </p>
+  </div>
+
+  <!-- ════════════════════════════
+       SLIDE 3 — 영화 큐레이팅
+  ════════════════════════════ -->
+  <div class="slide-movies">
+    <div class="movies-header">
+      <div class="section-eyebrow">영화 큐레이팅</div>
+      <p class="movies-title">매주 다른 영화, 매주 다른 질문</p>
+      <p class="movies-sub">이런 씬들을 함께 봅니다</p>
+    </div>
+
+    <div class="movie-scroll">
+
+      <div class="movie-card">
+        <img src="images/movie_goodwill.png" alt="굿 윌 헌팅">
+        <div class="movie-card-body">
+          <p class="movie-title-tag">굿 윌 헌팅</p>
+          <p class="movie-question">"누군가 그 말을 해줬다면 달랐을까?"</p>
+        </div>
+      </div>
+
+      <div class="movie-card">
+        <img src="images/movie_eternal.png" alt="이터널 선샤인">
+        <div class="movie-card-body">
+          <p class="movie-title-tag">이터널 선샤인</p>
+          <p class="movie-question">"지우고 싶은데 지우고 싶지 않은 것이 있다면?"</p>
+        </div>
+      </div>
+
+      <div class="movie-card">
+        <img src="images/movie_truman.png" alt="트루먼 쇼">
+        <div class="movie-card-body">
+          <p class="movie-title-tag">트루먼 쇼</p>
+          <p class="movie-question">"지금 내가 믿는 것이 진짜인지 의심한 적 있나?"</p>
+        </div>
+      </div>
+
+      <div class="movie-card">
+        <img src="images/movie_shawshank.png" alt="쇼생크 탈출">
+        <div class="movie-card-body">
+          <p class="movie-title-tag">쇼생크 탈출</p>
+          <p class="movie-question">"나를 버티게 하는 것이 하나 있다면?"</p>
+        </div>
+      </div>
+
+      <div class="movie-card">
+        <img src="images/movie_godfather.png" alt="대부">
+        <div class="movie-card-body">
+          <p class="movie-title-tag">대부</p>
+          <p class="movie-question">"내가 원하는 것이 진짜 내 것인가?"</p>
+        </div>
+      </div>
+
+      <div class="movie-card">
+        <img src="images/movie_moonlight.png" alt="문라이트">
+        <div class="movie-card-body">
+          <p class="movie-title-tag">문라이트</p>
+          <p class="movie-question">"나를 처음으로 제대로 봐준 사람이 있었나?"</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  </div><!-- /part-2 -->
+
+  <div id="part-3" class="page-part">
+  <!-- ════════════════════════════
+       SLIDE 4 — 모임 흐름
+  ════════════════════════════ -->
+  <div class="slide-flow">
+    <div class="section-eyebrow">모임 흐름</div>
+    <p class="flow-title">"처음인데 어색하면 어쩌지?"<br>걱정하지 마세요.</p>
+
+    <div class="flow-step">
+      <div class="flow-dot">1</div>
+      <div class="flow-content">
+        <p class="flow-label">신청</p>
+        <p class="flow-desc">질문 하나에만 답하면 됩니다.<br>"요즘 마음에 걸리는 것 하나만 적어주세요."</p>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="flow-dot">2</div>
+      <div class="flow-content">
+        <p class="flow-label">오는 길</p>
+        <p class="flow-desc">단톡방에 초대되면 이번 주 영화의 사운드트랙 링크를 보내드립니다. 지하철 안에서 그 음악을 들으며 오시면 됩니다.</p>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="flow-dot">3</div>
+      <div class="flow-content">
+        <p class="flow-label">도착</p>
+        <p class="flow-desc">조용한 공간, 소수의 사람들.<br>호스트가 고른 영화 한 장면이 흘러나옵니다.</p>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="flow-dot">4</div>
+      <div class="flow-content">
+        <p class="flow-label">대화</p>
+        <p class="flow-desc">장면이 끝나면 질문을 꺼냅니다.<br>말이 나오면, 호스트가 그 말 속으로 한 발 더 들어옵니다.<br>말이 안 나와도 괜찮습니다.</p>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="flow-dot">5</div>
+      <div class="flow-content">
+        <p class="flow-label">마무리</p>
+        <p class="flow-desc">돌아가는 길, 뭔가 하나가 정리된 기분.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════
+       SLIDE 5 — HOST
+  ════════════════════════════ -->
+  <div class="slide-host">
+    <div class="section-eyebrow">호스트 소개</div>
+
+    <img src="images/host_profile.png" class="host-img" alt="호스트 사진">
+
+    <p class="host-body">
+      <span class="host-accent">서울예대 영화과 출신 호스트</span><br>
+      1호점 '우연한 아지트' 운영 (리뷰 125개, 평점 4.97점)
+    </p>
+
+    <p class="host-body">
+      수많은 대화 모임을 진행하며 알게 된 게 있습니다.<br>
+      누군가 용기 내어 진짜 마음을 꺼냈는데,<br>
+      더 들어가지 못하고 화제가 넘어갈 때의 아쉬움.
+    </p>
+
+    <p class="host-body">
+      <span class="host-accent">방금 한 말 뒤에 뭐가 있는지.<br>
+      저는 그게 궁금한 사람입니다.</span>
+    </p>
+
+    <p class="host-body">
+      백 마디의 어설픈 조언보다,<br>
+      잘 고른 영화 한 장면이 내 마음을 더 선명하게 비춰줍니다.<br>
+      거기까지 깊게 들어가는 자리를 만들고 싶었습니다.
+    </p>
+  </div>
+
+  </div><!-- /part-3 -->
+
+  <div id="part-4" class="page-part">
+  <!-- ════════════════════════════
+       SLIDE 6 — LOGISTICS (수정)
+  ════════════════════════════ -->
+  <div class="slide-logistics">
+    <div class="section-eyebrow">모임 안내</div>
+
+    <table class="logistics-table">
+      <tr>
+        <td>수요일</td>
+        <td>
+          매주 수요일 저녁 7:30<br>
+          구로역 인근 (예약자에게 개별 안내)<br>
+          1차: 2시간 30분 / <strong>38,000원</strong>
+        </td>
+      </tr>
+      <tr>
+        <td>주말</td>
+        <td>
+          토요일 또는 일요일 오후 3시<br>
+          양천구 목동 인근 브런치 카페<br>
+          1차: 2시간 30분 / <strong>38,000원</strong><br>
+          2차: 원하는 분만, 배달 음식 / <strong>별도 안내</strong>
+        </td>
+      </tr>
+      <tr>
+        <td>인원</td>
+        <td>10명 (최대 15명)</td>
+      </tr>
+      <tr>
+        <td>신청 질문</td>
+        <td>"요즘 마음에 걸리는 것 하나만 적어주세요."</td>
+      </tr>
+    </table>
+
+    <div class="logistics-note">
+      ※ 이 모임은 깊은 대화를 위한 자리입니다.<br>
+      새로운 만남보다 자기 안의 이야기에 집중하고 싶은 분들을 위해 만들었습니다.
+    </div>
+  </div>
+
+  <!-- ════════════════════════════
+       SLIDE 7 — CLOSE
+  ════════════════════════════ -->
+  <div class="slide-close">
+    <p class="close-quote">
+      "거기 다녀왔는데,<br>
+      말하다 보니까 나에 대해<br>
+      뭔가 정리가 됐어."
+    </p>
+    <div style="font-size:13px; color:rgba(255,255,255,0.5); font-weight:300; line-height:1.9; margin-bottom:40px; padding:0 20px;">
+      너무 각 잡고 발표하는 진지한 자리가 아닙니다.<br>
+      가벼운 마음으로 놀러 오세요.<br>
+      그러다 문득 툭 튀어나오는 내 진짜 마음에<br>
+      놀라는 재미가 있으니까요.
+    </div>
+    <p class="close-cta">그 일요일, 한 번 와보세요.</p>
+  </div>
+  </div><!-- /part-4 -->
+
+</div><!-- /phone-frame -->
+
+</body>
+</html>
