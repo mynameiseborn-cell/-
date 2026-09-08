@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:ital@0;1&display=swap');
+
+/* ============ PAGE SETUP ============ */
+@page {
+    size: A4;
+    margin: 20mm 18mm;
+    background-color: #FAF8F5;
+}
+
+@page :first {
+    background-color: #1A1A1A;
+    margin: 0;
+}
+
+/* ============ RESET & BODY ============ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11pt;
+    line-height: 1.7;
+    color: #333;
+    background-color: #FAF8F5;
+    orphans: 3;
+    widows: 3;
+}
+
+p {
+    margin-bottom: 12pt;
+    text-align: justify;
+}
+
+/* ============ COVER PAGE ============ */
+.cover {
+    page: first;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #1A1A1A;
+    color: #fff;
+    page-break-after: always;
+    padding: 0;
+    margin: 0;
+}
+
+.cover-content {
+    text-align: center;
+    padding: 0 2cm;
+}
+
+.cover-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 72pt;
+    font-weight: 700;
+    letter-spacing: 8pt;
+    margin-bottom: 20pt;
+    color: #fff;
+}
+
+.cover-tagline {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 18pt;
+    font-weight: 400;
+    font-style: italic;
+    color: #C5A059;
+    line-height: 1.6;
+    margin-bottom: 60pt;
+    letter-spacing: 1pt;
+}
+
+.cover-profile {
+    position: absolute;
+    bottom: 80px;
+    text-align: center;
+}
+
+.cover-profile p {
+    font-size: 10pt;
+    margin-bottom: 6pt;
+    letter-spacing: 0.5pt;
+}
+
+.profile-detail {
+    font-size: 9pt;
+    color: #C5A059;
+    font-weight: 600;
+}
+
+/* ============ FACTSHEET PAGE ============ */
+.factsheet {
+    page-break-after: always;
+    margin-bottom: 2cm;
+}
+
+.factsheet h2 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 24pt;
+    font-weight: 700;
+    margin-bottom: 20pt;
+    color: #1A1A1A;
+    border-bottom: 2pt solid #C5A059;
+    padding-bottom: 10pt;
+}
+
+.factsheet table {
+    width: 100%;
+    border-collapse: collapse;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin-bottom: 2cm;
+}
+
+.factsheet table thead {
+    background-color: #222222;
+    color: #fff;
+}
+
+.factsheet table th {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 10pt;
+    font-weight: 600;
+    padding: 12pt 10pt;
+    text-align: left;
+    border: 1pt solid #ddd;
+}
+
+.factsheet table td {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 9.5pt;
+    padding: 10pt;
+    border: 1pt solid #ddd;
+}
+
+.factsheet table tbody tr:nth-child(odd) {
+    background-color: #fff;
+}
+
+.factsheet table tbody tr:nth-child(even) {
+    background-color: #F3ECE1;
+}
+
+/* ============ CHAPTERS ============ */
+.chapter {
+    page-break-after: auto;
+    margin-bottom: 2cm;
+}
+
+.chapter h2 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 18pt;
+    font-weight: 700;
+    color: #1A1A1A;
+    margin-top: 2cm;
+    margin-bottom: 15pt;
+    border-bottom: 2pt solid #C5A059;
+    padding-bottom: 8pt;
+    break-after: avoid;
+}
+
+.chapter p {
+    margin-bottom: 12pt;
+    text-align: justify;
+}
+
+/* ============ BLOCKQUOTE (QUOTE BOX) ============ */
+blockquote.quote {
+    display: block;
+    background-color: #F3ECE1;
+    border-left: 4pt solid #C5A059;
+    padding: 12pt 14pt;
+    margin: 16pt 0;
+    font-family: 'Noto Serif KR', serif;
+    font-style: italic;
+    font-size: 10.5pt;
+    line-height: 1.6;
+    color: #333;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+blockquote.quote:before,
+blockquote.quote:after {
+    content: '';
+}
+
+/* ============ IMAGES & PLACEHOLDERS ============ */
+figure {
+    display: block;
+    margin: 20pt 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+figure img {
+    width: 100%;
+    height: auto;
+    max-height: 200pt;
+    object-fit: contain;
+}
+
+.fig-placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #EAEAEA;
+    border: 2pt dashed #C5A059;
+    height: 150pt;
+    margin: 20pt 0;
+    padding: 20pt;
+    text-align: center;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    font-size: 10pt;
+    color: #666;
+}
+
+.fig-placeholder-text {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 9.5pt;
+    color: #999;
+}
+
+/* ============ TYPOGRAPHY UTILITIES ============ */
+strong {
+    font-weight: 700;
+}
+
+em {
+    font-style: italic;
+}
+
+/* ============ PRINT-SPECIFIC ============ */
+@media print {
+    body {
+        background: #FAF8F5;
+    }
+
+    .cover {
+        page: first;
+    }
+}

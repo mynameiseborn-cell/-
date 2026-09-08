@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>유정현 - Editorial Magazine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #FAF8F5;
+            --black: #1A1A1A;
+            --gold: #C5A059;
+            --dark-gray: #333333;
+            --light-gray: #EAEAEA;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: var(--cream);
+            line-height: 1.7;
+            color: var(--dark-gray);
+        }
+
+        .page {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px;
+            scroll-snap-align: start;
+        }
+
+        .page-content {
+            max-width: 1200px;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        /* ============ COVER PAGE ============ */
+        .cover {
+            background: var(--black);
+            color: white;
+            padding: 100px;
+        }
+
+        .cover-inner {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            text-align: center;
+        }
+
+        .cover-title {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 120px;
+            font-weight: 700;
+            letter-spacing: 8px;
+            margin-bottom: 40px;
+            line-height: 1.1;
+        }
+
+        .cover-tagline {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 28px;
+            font-style: italic;
+            color: var(--gold);
+            margin-bottom: 80px;
+            line-height: 1.6;
+        }
+
+        .cover-profile {
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            line-height: 1.8;
+        }
+
+        .cover-profile p {
+            margin-bottom: 8px;
+        }
+
+        .profile-detail {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        /* ============ FACTSHEET ============ */
+        .factsheet {
+            background: var(--cream);
+        }
+
+        .fact-column {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .fact-title {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 15px;
+        }
+
+        .fact-item {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 20px;
+        }
+
+        .fact-label {
+            font-weight: 600;
+            color: var(--gold);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .fact-content {
+            font-size: 12px;
+            line-height: 1.6;
+            color: var(--dark-gray);
+        }
+
+        /* ============ CHAPTER ============ */
+        .chapter {
+            background: var(--cream);
+        }
+
+        .chapter-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 30px;
+        }
+
+        .chapter-num {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 16px;
+            color: var(--gold);
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .chapter-title {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--black);
+            line-height: 1.4;
+        }
+
+        .chapter-quote {
+            background: #F3ECE1;
+            border-left: 4px solid var(--gold);
+            padding: 20px;
+            font-family: 'Noto Serif KR', serif;
+            font-style: italic;
+            font-size: 14px;
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+
+        .chapter-right {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 30px;
+        }
+
+        .chapter-text {
+            font-size: 12px;
+            line-height: 1.8;
+            color: var(--dark-gray);
+            text-align: justify;
+        }
+
+        .chapter-text p {
+            margin-bottom: 16px;
+        }
+
+        /* ============ IMAGE ============ */
+        .image-box {
+            width: 100%;
+            aspect-ratio: 2/5;
+            background: var(--light-gray);
+            border: 2px dashed var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 12px;
+            border-radius: 4px;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .image-placeholder-text {
+            font-size: 12px;
+            color: #999;
+            text-align: center;
+        }
+
+        /* ============ SCROLL CONTAINER ============ */
+        .magazine-container {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+            height: 100vh;
+            overflow-y: scroll;
+        }
+
+        /* ============ PRINT ============ */
+        @media print {
+            .magazine-container {
+                height: auto;
+                overflow: visible;
+            }
+            .page {
+                page-break-after: always;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="magazine-container">
+        <!-- ========== COVER ========== -->
+        <div class="page cover">
+            <div class="cover-inner">
+                <h1 class="cover-title">유정현</h1>
+                <p class="cover-tagline">좋은 문장이라는 씨앗을 심고<br/>좋은 이야기의 나무를 그리며</p>
+                <div class="cover-profile">
+                    <p>Content Strategist | 영화 연출자 → 퍼포먼스 마케터 → 사업가</p>
+                    <p class="profile-detail">소셜링 모임 "우연한 아지트" 공동 운영 | 월 순매출 150~250만원</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== FACTSHEET ========== -->
+        <div class="page factsheet">
+            <div class="page-content">
+                <div class="fact-column">
+                    <h2 class="fact-title">Factsheet</h2>
+                </div>
+                <div class="fact-column">
+                    <div class="fact-item">
+                        <div class="fact-label">교육</div>
+                        <div class="fact-content">서울예술대학교 영화과 (연출 전공)</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-label">영화</div>
+                        <div class="fact-content">단편영화 3편 시나리오 및 연출 / 스태프 20~30명 리더십</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-label">마케팅</div>
+                        <div class="fact-content">개인 병원 의료 유튜브 4채널 + 인스타그램 2개 운영 기획</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-label">사업</div>
+                        <div class="fact-content">소셜링 모임 '우연한 아지트' 공동 운영 (6개월차 기준)</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-label">성과</div>
+                        <div class="fact-content">주 50명 모객 / 월 순매출 150~250만원</div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-label">루틴</div>
+                        <div class="fact-content">6년 동안 매주 40~50km 러닝 / 기복 없는 일관성 유지</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== CHAPTER 1 ========== -->
+        <div class="page chapter">
+            <div class="page-content">
+                <div class="chapter-left">
+                    <div class="chapter-num">CHAPTER 1</div>
+                    <h2 class="chapter-title">프롤로그 & 지원 이유</h2>
+                    <div class="chapter-quote">안녕하세요, 유정현입니다. 제가 귀사에 지원한 이유는 크게 두 가지입니다.</div>
+                </div>
+                <div class="chapter-right">
+                    <div class="chapter-text">
+                        <p>제가 귀사에 지원한 이유는 크게 두 가지입니다. 첫 번째는 제 자신의 결정 기준이고, 두 번째는 대표님의 사업 철학 때문입니다.</p>
+                        <p>전 직장을 그만둔 지 어느덧 두 달이 흘러가고 있습니다. 퇴사를 하고 두 달 동안 회고하는 시간을 가졌습니다. '나는 일을 하며 무엇이 좋았고 무엇이 힘들었는지', '무엇을 잘하고 무엇을 못하는지'. 이런 질문들에 스스로 답해놓아야 제 자신, 그리고 제가 앞으로 함께 일할 사람들에게도 도움이 될 수 있겠다고 생각했습니다.</p>
+                        <p>그래서 저는 이 질문의 답을 찾기 위해 과거를 회고하고, 그중 지속적으로 등장하는 가치들을 찾아보았습니다. 저는 독창성(고유성), 주체성, 나눔, 영향력, 공감, 진정성, 그리고 실용성이 기반된 미의식이라는 가치가 제 삶의 큰 결정들 속에 자리 잡은 코어임을 확인했습니다.</p>
+                    </div>
+                    <div class="image-box">
+                        <img src="images/fig1.png" alt="Fig 01" style="display:none;">
+                        <div class="image-placeholder-text">Fig 01<br/>이미지 추가</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== CHAPTER 2 ========== -->
+        <div class="page chapter">
+            <div class="page-content">
+                <div class="chapter-left">
+                    <div class="chapter-num">CHAPTER 2</div>
+                    <h2 class="chapter-title">영화</h2>
+                    <div class="chapter-quote">어릴 적 가족들과 다큐멘터리를 즐겨 보곤 했습니다.</div>
+                </div>
+                <div class="chapter-right">
+                    <div class="chapter-text">
+                        <p>어릴 적 가족들과 다큐멘터리를 즐겨 보곤 했습니다. 누군가의 삶을 깊이 있게 담아낸 영상에 마음이 이끌렸고, 자연스럽게 서울예술대학교 영화 연출 전공으로 입학하게 되었습니다.</p>
+                        <p>재학 기간 동안 3편의 단편영화 시나리오를 직접 쓰고 감독을 했습니다. 영화를 찍기 위해 기획하고 대본을 쓰는 과정에서 저는 제가 하고 싶은 두 가지를 명확히 알게 되었습니다. 첫 번째는 창작 활동을 통한 자기 회복이었고, 두 번째는 사람들에게 영감과 감동을 주고 싶다는 마음이었습니다.</p>
+                        <p>하지만 영화를 만드는 현장에서 제가 배운 가장 큰 자산은 다름 아닌 '사람'이었습니다. 영화 현장은 돈으로 움직이는 판이 아니었습니다. 특히 졸업 후까지 이어진 작업에서 동기나 선후배 스태프 20~30명을 이끄는 일은 오직 무페이 품앗이로 이루어졌습니다.</p>
+                    </div>
+                    <div class="image-box">
+                        <img src="images/fig2.png" alt="Fig 02" style="display:none;">
+                        <div class="image-placeholder-text">Fig 02<br/>이미지 추가</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== CHAPTER 3 ========== -->
+        <div class="page chapter">
+            <div class="page-content">
+                <div class="chapter-left">
+                    <div class="chapter-num">CHAPTER 3</div>
+                    <h2 class="chapter-title">마케팅</h2>
+                    <div class="chapter-quote">시장 현실과 관점의 전환</div>
+                </div>
+                <div class="chapter-right">
+                    <div class="chapter-text">
+                        <p>서울로 상경하여 시작한 일은 개인 병원 의사들의 유튜브 채널과 인스타그램을 기획하고 운영하는 PD 업무였습니다. 총 4개의 의사 유튜브 채널과 2개의 인스타그램을 전담했습니다.</p>
+                        <p>이 일의 본질은 명확했습니다. 유튜브를 통해 병원 예약률을 올리고 실제 매출을 만드는 것이었습니다. 마케팅을 해본 적이 없었기에 처음부터 배울 수밖에 없었습니다.</p>
+                        <p>내 기준이 아닌, 오로지 시청자들의 시선에서 바라보는 관점의 전환 없이는 이 업무를 계속해 나갈 수 없었습니다. 초반에는 많이 힘들었지만 다행히 선배와 대표님이 축적해 둔 원리를 흡수하며 훈련했습니다. 제미나이, 클로드, GPT, 클로드코드, 안티그래비티 같은 AI 툴들을 적극적으로 도입했습니다.</p>
+                    </div>
+                    <div class="image-box">
+                        <img src="images/fig3.png" alt="Fig 03" style="display:none;">
+                        <div class="image-placeholder-text">Fig 03<br/>이미지 추가</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== CHAPTER 4 ========== -->
+        <div class="page chapter">
+            <div class="page-content">
+                <div class="chapter-left">
+                    <div class="chapter-num">CHAPTER 4</div>
+                    <h2 class="chapter-title">사업</h2>
+                    <div class="chapter-quote">무기력을 깨트린 주체적 실행과 실전 검증</div>
+                </div>
+                <div class="chapter-right">
+                    <div class="chapter-text">
+                        <p>어떻게 들리실지 모르겠지만, 전 직장에서 일을 하며 저는 깊은 무기력을 겪었습니다. 그 감정을 해결하기 위해 선임이나 대표님께 도움을 요청하기도 했지만, 태생적으로 문제의 원인을 내 안에서 먼저 찾는 편이라 스스로 해결해야 한다는 강박이 컸습니다.</p>
+                        <p>병원 유튜브라는 판 안에서 끌려다니기보다, 일에서 찾지 못하는 의미를 내가 직접 만드는 판에서 찾아 삶의 균형을 맞춰야겠다고 생각했습니다. 초기 자본 없이 바로 실행할 수 있는 소셜링 모임이 생각났고, 플랫폼에 진입해 모객을 시작했습니다.</p>
+                        <p>처음부터 거창한 사명감으로 시작한 사업은 아니었습니다. 무기력이라는 것은 내 노력으로 아무것도 바꿀 수 없다는 체념에서 온다고 생각했기에, 내 작은 결정 하나가 실질적인 영향력을 발휘하는 경험을 통해 에너지를 되찾고 싶었습니다.</p>
+                    </div>
+                    <div class="image-box">
+                        <img src="images/fig4.png" alt="Fig 04" style="display:none;">
+                        <div class="image-placeholder-text">Fig 04<br/>이미지 추가</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== CHAPTER 5 ========== -->
+        <div class="page chapter">
+            <div class="page-content">
+                <div class="chapter-left">
+                    <div class="chapter-num">CHAPTER 5</div>
+                    <h2 class="chapter-title">완수력 & 기초체력</h2>
+                    <div class="chapter-quote">일상의 정속 루틴이 만드는 내구성</div>
+                </div>
+                <div class="chapter-right">
+                    <div class="chapter-text">
+                        <p>마지막으로 정리하자면, 솔직히 저는 똑똑한 사람은 아닙니다. 그저 묵묵히 고쳐나가는 사람이고, 가장 자신 있는 것은 '버티는 것'입니다.</p>
+                        <p>영화과 재학 시절, 시나리오가 끝까지 써지지 않아 원형탈모가 올 정도로 깊은 압박감을 느꼈던 적이 있습니다. 하지만 결코 중간에 도망치거나 타협하지 않았습니다. 20시간 동안 자리를 지키며 엉덩이로 버텨낸 끝에 결국 시나리오의 마침표를 찍어냈습니다.</p>
+                        <p>이 집요함을 지탱해 주는 것은 제 일상의 정속 루틴입니다. 저는 6년 동안 매일 달려온 러너입니다. 매주 40~50km를 달립니다. 러닝은 남과의 속도 경쟁이 아닙니다. 내 호흡에 집중하며 나만의 정속 페이스를 지켜내는 명상적 몰입의 시간입니다.</p>
+                    </div>
+                    <div class="image-box">
+                        <img src="images/fig5.png" alt="Fig 05" style="display:none;">
+                        <div class="image-placeholder-text">Fig 05<br/>이미지 추가</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== CHAPTER 6 ========== -->
+        <div class="page chapter">
+            <div class="page-content">
+                <div class="chapter-left">
+                    <div class="chapter-num">CHAPTER 6</div>
+                    <h2 class="chapter-title">에필로그</h2>
+                    <div class="chapter-quote">대체 불가능한 존재가 되기 위한 맹세</div>
+                </div>
+                <div class="chapter-right">
+                    <div class="chapter-text">
+                        <p>제가 사업을 직접 경험해 보았기에, 그리고 제 나름의 철학이 확고하다는 이야기를 드렸기에 어쩌면 대표님께서는 "이 친구, 자기 고집이 너무 세서 조직에 적응하지 못하거나 금방 나가서 제 사업을 할 사람은 아닐까?"라는 의구심을 품으실 수도 있다고 생각합니다.</p>
+                        <p>하지만 그 의구심에 대해 저는 정직하고 명확하게 제 답을 드리고 싶습니다. 저는 내 사업을 해보았기에 역설적으로 대표라는 자리가 짊어진 리스크와 외로움, 그리고 진짜 오너십이 무엇인지를 몸으로 아는 사람입니다. 저는 귀사에 단순한 '월급쟁이 직업인'으로 들어갈 생각이 없습니다.</p>
+                        <p>만약 합류하게 된다면, 저는 이 조직에서 대표님 곁의 가장 뛰어난 카피라이터이자 콘텐츠 마케터로서 '일등'을 찍겠다는 목표를 가지고 들어갈 것입니다. 저는 완벽한 사람은 아닙니다. 하지만 나라는 사람의 단단한 코어를 가지고, 대표님의 비전에 깊이 공감하며, 이 판에서 최고가 되기 위해 끝까지 버텨낼 준비가 된 사람입니다.</p>
+                    </div>
+                    <div class="image-box">
+                        <img src="images/fig6.png" alt="Fig 06" style="display:none;">
+                        <div class="image-placeholder-text">Fig 06<br/>이미지 추가</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 이미지 자동 로드
+        document.querySelectorAll('.image-box').forEach((box, index) => {
+            const figNum = index + 1;
+            const imgPath = `images/fig${figNum}.png`;
+            const img = box.querySelector('img');
+
+            // 이미지 존재 여부 확인
+            fetch(imgPath).then(r => {
+                if (r.ok) {
+                    img.style.display = 'block';
+                    box.querySelector('.image-placeholder-text').style.display = 'none';
+                }
+            }).catch(() => {
+                img.style.display = 'none';
+                box.querySelector('.image-placeholder-text').style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>
